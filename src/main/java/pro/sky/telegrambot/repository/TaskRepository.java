@@ -10,6 +10,6 @@ import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<NotificationTask, Integer> {
-    @Query(value = "SELECT * FROM notification_task WHERE local_date = ? ", nativeQuery = true)
-    List<NotificationTask> getAllTimes(LocalDateTime dateTime);
+    @Query(value = "SELECT * FROM notification_task WHERE local_date = ?", nativeQuery = true)
+    List<NotificationTask> getAllTaskForTimes(LocalDateTime dateTime);
 }
