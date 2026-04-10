@@ -81,9 +81,6 @@ public class NotificationTask {
     }
 
     public boolean isEmpty() {
-        if ((chatId == null) && (message == null) && (localDateTime == null)) {
-            return true;
-        }
-        return false;
+        return ((chatId == null) && (message == null) && (localDateTime == null));
     }
 }

@@ -25,14 +25,11 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
     private static final String HELLO = "Hi, friend";
     private Logger logger = LoggerFactory.getLogger(TelegramBotUpdatesListener.class);
 
-    //    @Autowired
+    @Autowired
     private TelegramBot telegramBot;
+
     @Autowired
     private ServiceTask serviceTask;
-
-    public TelegramBotUpdatesListener(TelegramBot telegramBot) {
-        this.telegramBot = telegramBot;
-    }
 
     @PostConstruct
     public void init() {
@@ -65,7 +62,6 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
     @Scheduled(cron = "0 0/1 * * * *")
     public void run() {
         LocalDateTime localDateTime = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
-        System.out.println(localDateTime);
         List<NotificationTask> notificationTaskList = serviceTask.getAllTimes(localDateTime);
         for (NotificationTask notificationTask : notificationTaskList) {
             SendMessage message = new SendMessage(notificationTask.getChatId(), notificationTask.getMessage());

@@ -44,6 +44,6 @@ public class ServiceTask {
     }
 
     public List<NotificationTask> getAllTimes(LocalDateTime dateTime) {
-        return taskRepository.getAllTimes(dateTime);
+        return taskRepository.getAllTaskForTimes(dateTime);
     }
 }
